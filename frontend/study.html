@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Study – Chess Turtles</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐢</text></svg>">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/chessground@9/assets/chessground.base.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/chessground@9/assets/chessground.brown.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/chessground@9/assets/chessground.cburnett.css">
+  <link rel="stylesheet" href="/static/css/style.css?v=19">
+  <link rel="stylesheet" href="/static/css/review.css?v=51">
+  <link rel="stylesheet" href="/static/css/nav.css?v=2">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <a href="/studies" class="back">← Studies</a>
+      <button type="button" id="save-btn" class="btn save-btn" title="Save chapter (Ctrl+S)">Save chapter</button>
+      <button type="button" id="save-as-btn" class="btn secondary" title="Save the board as a new chapter">Save as new chapter</button>
+      <span id="unsaved" class="unsaved" hidden>● unsaved changes</span>
+      <span id="saved-note" class="saved-note" hidden></span>
+    </div>
+    <span id="game-title" class="muted"></span>
+  </header>
+
+  <main id="review" class="review">
+    <!-- left column: chapters -->
+    <aside class="left-side">
+      <div class="panel chapters-panel">
+        <div class="panel-title">Chapters <span id="study-owner" class="panel-hint"></span></div>
+        <div id="chapter-list" class="chapter-list"></div>
+        <button type="button" id="new-chapter" class="small-btn primary new-chapter-btn">+ New chapter</button>
+        <a href="/playground" class="small-btn setup-btn" title="Set up a position in the Playground, then save it as a chapter">🧩 Set up a position in the Playground</a>
+      </div>
+    </aside>
+
+    <!-- middle column: board -->
+    <div class="board-column">
+      <div id="top-player" class="player-bar"></div>
+      <div class="board-row">
+        <div id="eval-bar" class="eval-bar">
+          <div id="eval-white" class="eval-white"></div>
+          <span id="eval-text" class="eval-text"></span>
+        </div>
+        <div class="board-wrap">
+          <div id="board" class="board"></div>
+          <div id="plan-markers" class="bubbles"></div>
+          <div id="bubbles" class="bubbles"></div>
+        </div>
+      </div>
+      <div id="bottom-player" class="player-bar"></div>
+
+      <div class="nav">
+        <button type="button" id="nav-eval" class="nav-toggle" title="Live engine evaluation on/off (E)">⚡ Eval</button>
+        <button type="button" id="nav-top" class="nav-toggle" title="Top engine moves (T)">! Top</button>
+        <span class="nav-sep">|</span>
+        <button type="button" id="nav-first" title="Start (Home)">⏮</button>
+        <button type="button" id="nav-prev"  title="Previous move (←)">◀</button>
+        <button type="button" id="nav-next"  title="Next move (→)">▶</button>
+        <button type="button" id="nav-last"  title="End of line (End)">⏭</button>
+        <span class="nav-sep">|</span>
+        <button type="button" id="nav-plan" class="nav-toggle" title="Show the engine's plan (P)">💡 Plan</button>
+        <button type="button" id="nav-idea" class="nav-toggle" title="Write an idea for this position (I)">✏ Idea</button>
+        <span class="nav-sep">|</span>
+        <button type="button" id="nav-flip"  title="Flip board (F)">⇅</button>
+      </div>
+
+      <div id="tactic-strip" class="tactic-strip" hidden></div>
+      <div id="idea-strip" class="idea-strip" hidden></div>
+
+      <div id="idea-editor" class="panel idea-panel" hidden>
+        <div class="panel-title">Idea for this position</div>
+        <div class="idea-hint">
+          Right-click and drag on the board to draw an arrow · right-click a square to circle it
+          (right-click again to remove) · shared by all games and studies that reach this position
+        </div>
+        <textarea id="idea-text" rows="2" placeholder="What is the idea here? e.g. the knight heads for d5, then f4-f5…"></textarea>
+        <div class="idea-actions">
+          <button type="button" class="small-btn primary" data-idea="save">Save idea</button>
+          <button type="button" class="small-btn danger" data-idea="delete">Delete</button>
+          <button type="button" class="small-btn" data-idea="close">Close</button>
+          <span id="idea-status" class="muted"></span>
+        </div>
+      </div>
+
+      <div id="var-actions" class="var-actions" hidden>
+        <span class="var-tag">variation</span>
+        <span id="var-eval" class="muted"></span>
+        <button type="button" class="small-btn" data-action="back">⤺ Back to main line</button>
+        <button type="button" class="small-btn danger" data-action="delete">Delete from here</button>
+      </div>
+
+      <div id="opening-panel" class="panel opening-panel" hidden>
+        <div class="panel-title">Opening <span id="preview-phase" class="panel-hint"></span></div>
+        <div class="opening-head">
+          <span id="opening-eco" class="eco"></span>
+          <span id="opening-name" class="opening-title"></span>
+        </div>
+        <div id="opening-status" class="opening-status"></div>
+
+        <div class="preview-bar">
+          <button type="button" class="small-btn primary" data-preview="start" id="preview-start">▶ Play book line</button>
+          <span id="preview-controls" class="preview-controls" hidden>
+            <button type="button" class="small-btn" data-preview="toggle" id="preview-toggle">⏸ Pause</button>
+            <button type="button" class="small-btn" data-preview="stop">⏹ Stop</button>
+            <button type="button" class="small-btn" data-preview="keep">Keep as variation</button>
+          </span>
+          <label class="speed">Speed
+            <select id="preview-speed">
+              <option value="500">0.5 s</option>
+              <option value="1000" selected>1 s</option>
+              <option value="1500">1.5 s</option>
+              <option value="2500">2.5 s</option>
+            </select>
+          </label>
+        </div>
+        <div id="preview-moves" class="preview-moves" hidden></div>
+        <div id="preview-branches" class="preview-branches"></div>
+      </div>
+    </div>
+
+    <!-- right column: line + games -->
+    <aside class="side">
+      <div id="graph-panel" class="panel graph-panel">
+        <div class="panel-title">Evaluation <span id="graph-note" class="panel-hint"></span></div>
+        <div id="graph" class="graph"></div>
+        <div class="graph-legend muted">follows the line you are in · dots = !! ! ?! ? ?? · click to jump</div>
+      </div>
+
+      <div class="panel moves-panel">
+        <div class="panel-title">Moves <span class="panel-hint">play on the board · click + to comment</span></div>
+        <div class="moves-scroll">
+          <table id="moves"></table>
+        </div>
+      </div>
+
+      <div class="panel chapter-games-panel">
+        <div class="panel-title">Games in this chapter</div>
+        <div id="chapter-games" class="chapter-games"></div>
+      </div>
+    </aside>
+  </main>
+
+  <script type="module" src="/static/js/review.js?v=54"></script>
+  <script type="module" src="/static/js/nav.js?v=8"></script>
+</body>
+</html>

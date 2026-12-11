@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Settings – Chess Turtles</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐢</text></svg>">
+  <link rel="stylesheet" href="/static/css/style.css?v=19">
+  <link rel="stylesheet" href="/static/css/settings.css?v=5">
+  <link rel="stylesheet" href="/static/css/nav.css?v=2">
+</head>
+<body>
+  <main class="page settings-page">
+    <header class="page-header">
+      <h1>⚙️ Settings</h1>
+    </header>
+
+    <section class="panel settings-card">
+      <h2>Account</h2>
+      <dl class="settings-facts">
+        <dt>User name</dt><dd id="s-username">…</dd>
+        <dt>chess.com player</dt><dd id="s-player">…</dd>
+      </dl>
+      <button type="button" class="small-btn" id="logout-btn">Log out</button>
+    </section>
+
+    <section class="panel settings-card">
+      <h2>Change password</h2>
+      <form id="password-form" class="settings-form" autocomplete="on">
+        <label>Current password
+          <input type="password" id="pw-current" autocomplete="current-password" required>
+        </label>
+        <label>New password <span class="muted">(at least 8 characters)</span>
+          <input type="password" id="pw-new" autocomplete="new-password" minlength="8" required>
+        </label>
+        <label>Repeat the new password
+          <input type="password" id="pw-repeat" autocomplete="new-password" minlength="8" required>
+        </label>
+        <div class="settings-actions">
+          <button type="submit" class="small-btn primary">Change password</button>
+          <span id="pw-status" class="settings-status"></span>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel settings-card">
+      <h2>Appearance</h2>
+      <div class="settings-actions">
+        <span class="muted">Background:</span>
+        <span class="theme-picker" data-theme-picker></span>
+      </div>
+      <p class="muted small">Saved in this browser – applies to every page.</p>
+    </section>
+
+    <section class="panel settings-card">
+      <h2>Board sounds</h2>
+      <div class="settings-form">
+        <label class="settings-check"><input type="checkbox" id="snd-enabled"> Play sounds when pieces move</label>
+        <label>Sound style
+          <select id="snd-style"></select>
+        </label>
+        <label>Volume <span class="muted" id="snd-volume-text"></span>
+          <input type="range" id="snd-volume" min="0" max="100" step="5">
+        </label>
+        <div class="settings-actions">
+          <span class="muted">Try:</span>
+          <button type="button" class="small-btn" data-snd="move">▶ Move</button>
+          <button type="button" class="small-btn" data-snd="capture">▶ Capture</button>
+          <button type="button" class="small-btn" data-snd="castle">▶ Castle</button>
+          <button type="button" class="small-btn" data-snd="check">▶ Check</button>
+        </div>
+        <p class="muted small">Saved in this browser (phone and computer can differ). 🔊 / M on the board still mutes quickly.</p>
+      </div>
+    </section>
+
+    <section class="panel settings-card" id="admin-card" hidden>
+      <h2>Admin · analysis queue</h2>
+      <p class="muted">Games waiting for analysis right now: <b id="queue-size">…</b></p>
+      <div class="settings-actions">
+        <button type="button" class="small-btn primary" id="requeue-btn">↻ Re-queue unfinished games</button>
+        <span id="requeue-status" class="settings-status"></span>
+      </div>
+      <p class="muted small">Puts every game that isn't fully analysed back into the queue – games without any
+        analysis first, then the d18 passes. Use it after a crash or if games look stuck.</p>
+    </section>
+
+  </main>
+
+  <script type="module" src="/static/js/nav.js?v=8"></script>
+  <script type="module" src="/static/js/settings.js?v=3"></script>
+</body>
+</html>

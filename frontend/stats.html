@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stats – Chess Turtles</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐢</text></svg>">
+  <link rel="stylesheet" href="/static/css/style.css?v=19">
+  <link rel="stylesheet" href="/static/css/stats.css?v=8">
+  <link rel="stylesheet" href="/static/css/nav.css?v=2">
+</head>
+<body>
+  <main class="page stats-page">
+    <header class="page-header">
+      <h1>📊 Stats</h1>
+      <span id="updated" class="muted"></span>
+    </header>
+
+    <section class="panel stats-filters">
+      <div class="sf-row"><span class="sf-label">Players</span><div id="f-players" class="chips"></div></div>
+      <div class="sf-row"><span class="sf-label">Game type</span><div id="f-types" class="chips"></div></div>
+      <div class="sf-row"><span class="sf-label">Period</span><div id="f-days" class="chips"></div></div>
+    </section>
+
+    <div id="stats-error" class="error-box" hidden></div>
+
+    <section id="gotd" class="panel gotd" hidden></section>
+
+    <section class="panel">
+      <h2 class="stats-title">Overview</h2>
+      <div class="table-scroll"><table id="overview" class="stats-table"></table></div>
+    </section>
+
+    <div class="stats-grid">
+      <section class="panel">
+        <div class="stats-title-row">
+          <h2 class="stats-title">Rating</h2>
+          <div id="rating-types" class="chips small"></div>
+        </div>
+        <div class="chart-box"><canvas id="chart-rating"></canvas></div>
+      </section>
+
+      <section class="panel">
+        <h2 class="stats-title">Average accuracy by game type</h2>
+        <div class="chart-box"><canvas id="chart-accuracy"></canvas></div>
+      </section>
+    </div>
+
+    <section class="panel">
+      <h2 class="stats-title">Move quality <span class="muted">per game</span></h2>
+      <div class="stats-grid inner">
+        <div class="chart-box"><canvas id="chart-quality"></canvas></div>
+        <div class="table-scroll"><table id="quality" class="stats-table"></table></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="stats-title-row">
+        <h2 class="stats-title">Tactics</h2>
+        <div id="tactic-kind" class="chips small"></div>
+      </div>
+      <div id="tactic-note" class="muted small-note"></div>
+      <div class="stats-grid inner">
+        <div class="chart-box"><canvas id="chart-tactics"></canvas></div>
+        <div class="table-scroll"><table id="tactics" class="stats-table"></table></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="stats-title-row">
+        <h2 class="stats-title">Time management <span class="muted">games decided by the clock</span></h2>
+        <div id="time-type" class="chips small"></div>
+      </div>
+      <div class="table-scroll"><table id="time-losses" class="stats-table"></table></div>
+    </section>
+
+    <section class="panel">
+      <div class="stats-title-row">
+        <h2 class="stats-title">Openings</h2>
+        <div id="opening-color" class="chips small"></div>
+      </div>
+      <div class="muted small-note">Click an opening to see its variations and each player's results.</div>
+      <div class="table-scroll"><table id="openings" class="stats-table openings-table"></table></div>
+    </section>
+
+    <div class="stats-grid">
+      <section class="panel">
+        <h2 class="stats-title">Longest win streak <span class="muted">all time</span></h2>
+        <div class="table-scroll"><table id="streaks" class="stats-table"></table></div>
+      </section>
+      <section class="panel">
+        <h2 class="stats-title">Who goes wrong first <span class="muted">lower is better</span></h2>
+        <div class="muted small-note">In games where somebody made a mistake, miss or blunder: how often the player made the first one.</div>
+        <div class="table-scroll"><table id="first-error" class="stats-table"></table></div>
+      </section>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.1/dist/chart.umd.min.js"></script>
+  <script type="module" src="/static/js/stats.js?v=13"></script>
+  <script type="module" src="/static/js/nav.js?v=8"></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+/* ---------- app navigation (js/nav.js) ---------- */
+:root { --nav-w: 0px; }
+body.with-nav { --nav-w: 180px; padding-left: var(--nav-w); }
+
+.app-nav {
+  position: fixed; inset: 0 auto 0 0; width: 180px; z-index: 50;
+  display: flex; flex-direction: column; gap: 4px;
+  padding: 16px 10px; box-sizing: border-box;
+  background: var(--nav-bg); border-right: 1px solid #33322e;
+}
+.app-nav-brand {
+  display: flex; align-items: center; gap: 8px; padding: 4px 10px 16px;
+  font-weight: 800; font-size: 16px; color: #eee; text-decoration: none;
+}
+.app-nav-items { display: flex; flex-direction: column; gap: 4px; }
+.app-nav-item {
+  display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 8px;
+  color: #bbb; text-decoration: none; font-size: 14px; font-weight: 600;
+  border-left: 3px solid transparent;
+}
+.app-nav-item:hover { background: var(--panel); color: #fff; }
+.app-nav-item.active {
+  background: var(--panel); color: #fff;
+  border-left-color: var(--accent, #6b5fb5);
+}
+.app-nav-icon { width: 22px; text-align: center; font-size: 18px; line-height: 1; }
+
+.app-nav-user {
+  margin-top: auto; padding: 12px 10px 4px; border-top: 1px solid #33322e;
+  display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: #9a978f;
+}
+.app-nav-username { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.app-nav-logout {
+  align-self: flex-start; background: none; border: none; padding: 0; cursor: pointer;
+  color: var(--accent-border, #8a7fd0); font: inherit;
+}
+.app-nav-logout:hover { text-decoration: underline; }
+
+/* phones: tabs fixed at the bottom */
+@media (max-width: 900px) {
+  body.with-nav { --nav-w: 0px; padding-left: 0; padding-bottom: calc(62px + env(safe-area-inset-bottom)); }
+  .app-nav {
+    inset: auto 0 0 0; width: auto; height: calc(60px + env(safe-area-inset-bottom));
+    flex-direction: row; padding: 0 0 env(safe-area-inset-bottom); gap: 0;
+    border-right: none; border-top: 1px solid #33322e;
+  }
+  .app-nav-brand, .app-nav-user { display: none; }
+  .app-nav-items { flex-direction: row; flex: 1; gap: 0; }
+  .app-nav-item {
+    flex: 1; flex-direction: column; justify-content: center; gap: 3px;
+    padding: 6px 2px; border-radius: 0; font-size: 10px; border-left: none;
+    border-top: 3px solid transparent;
+  }
+  .app-nav-item.active { border-top-color: var(--accent, #6b5fb5); }
+  .app-nav-icon { font-size: 20px; }
+}

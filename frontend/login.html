@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Log in – Chess Turtles</title>
+  <link rel="stylesheet" href="/static/css/style.css?v=7">
+  <style>
+    .login-box { max-width: 340px; margin: 12vh auto; padding: 28px; }
+    .login-box h1 { margin: 0 0 20px; font-size: 22px; }
+    .login-box label { display: block; font-size: 13px; color: #bbb; margin: 12px 0 4px; }
+    .login-box input {
+      width: 100%; box-sizing: border-box; padding: 9px 11px; border-radius: 6px;
+      border: 1px solid #4a4843; background: #1f1e1b; color: #eee; font-size: 14px;
+    }
+    .login-box input:focus { outline: none; border-color: var(--accent-border, #8a7fd0); }
+    .login-box button { width: 100%; margin-top: 20px; padding: 10px; font-size: 15px; cursor: pointer; }
+    .login-error { color: #e05a4f; font-size: 13px; min-height: 18px; margin-top: 12px; }
+  </style>
+</head>
+<body>
+  <form id="login-form" class="login-box panel" autocomplete="on">
+    <h1>🐢 Chess Turtles</h1>
+    <label for="username">Username</label>
+    <input id="username" name="username" autocomplete="username" required autofocus>
+    <label for="password">Password</label>
+    <input id="password" name="password" type="password" autocomplete="current-password" required>
+    <button type="submit" class="btn">Log in</button>
+    <div id="login-error" class="login-error"></div>
+  </form>
+
+  <script>
+    const form = document.getElementById("login-form");
+    const error = document.getElementById("login-error");
+
+    function nextUrl() {
+      const next = new URLSearchParams(location.search).get("next") ?? "/";
+      // only local paths - never redirect to another site
+      return next.startsWith("/") && !next.startsWith("//") ? next : "/";
+    }
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      error.textContent = "";
+      const button = form.querySelector("button");
+      button.disabled = true;
+      try {
+        const response = await fetch("/auth/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            username: form.username.value.trim(),
+            password: form.password.value,
+          }),
+        });
+        if (!response.ok) {
+          const body = await response.json().catch(() => ({}));
+          throw new Error(body.detail ?? `HTTP ${response.status}`);
+        }
+        location.href = nextUrl();
+      } catch (err) {
+        error.textContent = err.message;
+        form.password.select();
+      } finally {
+        button.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+/* ---------- background themes (js/theme.js) ---------- */
+html[data-theme="purple"] { --bg: #1d1a24; --panel: #28243a; --panel-hover: #322d48; --nav-bg: #16131d; --border: #3d3752; }
+html[data-theme="orange"] { --bg: #2e1d0c; --panel: #432b13; --panel-hover: #50341a; --nav-bg: #241608; --border: #74491f; }
+html[data-theme="red"]    { --bg: #2e1010; --panel: #441818; --panel-hover: #521e1e; --nav-bg: #240a0a; --border: #772a2a; }
+html[data-theme="blue"]   { --bg: #141b24; --panel: #1d2835; --panel-hover: #253242; --nav-bg: #0f141b; --border: #31425a; }
+
+/* Light: the dark design turned inside out (invert + hue turn keeps the colours' hues);
+   the board, pieces, pictures and charts are turned back so they look exactly as before */
+html[data-theme="light"] { background: #fff; }
+html[data-theme="light"] body { filter: invert(1) hue-rotate(180deg); }
+html[data-theme="light"] .cg-wrap,
+html[data-theme="light"] .eval-bar,
+html[data-theme="light"] img,
+html[data-theme="light"] canvas,
+html[data-theme="light"] .pp,
+html[data-theme="light"] .acc-box,
+html[data-theme="light"] .graph svg,
+html[data-theme="light"] .piece-dot,
+html[data-theme="light"] .theme-swatch { filter: invert(1) hue-rotate(180deg); }
+/* white / black study edges: swap so they still mean White / Black after the inversion */
+html[data-theme="light"] .study-card.side-white { border-left-color: #0f0f0e; }
+html[data-theme="light"] .study-card.side-black { border-left-color: #e8e6df; }
+
+/* the colour dots */
+.theme-picker { display: inline-flex; gap: 5px; align-items: center; }
+.theme-swatch {
+  width: 18px; height: 18px; border-radius: 50%; padding: 0; cursor: pointer;
+  background: var(--swatch); border: 2px solid #6b6963;
+}
+.theme-swatch:hover { transform: scale(1.15); }
+.theme-swatch.active { border-color: #fff; box-shadow: 0 0 0 2px var(--accent, #6b5fb5); }
+.top-sound {
+  background: none; border: 1px solid var(--border); border-radius: 6px; color: var(--text);
+  font-size: 15px; padding: 3px 8px; cursor: pointer;
+}
+.top-sound:hover { background: var(--panel-hover); }
+.top-tools { display: inline-flex; align-items: center; gap: 10px; margin-left: 6px; }
+
+/* sound + colour dots at the right end of the top bar */
+.topbar .top-tools { margin-left: auto; padding-left: 12px; }
+.topbar #game-title { margin-left: 16px; }

@@ -1,0 +1,10 @@
+/* ---------- About page ---------- */
+.about-page { max-width: 640px; }
+.about-page .panel { background: var(--panel); border: 1px solid var(--border, #3a3935); border-radius: 8px; padding: 18px 22px; }
+.about-card p { font-size: 14px; line-height: 1.55; color: #ccc; margin: 0 0 10px; }
+.about-players { list-style: none; padding: 0; margin: 0 0 12px; display: flex; flex-wrap: wrap; gap: 8px; }
+.about-players li { display: inline-flex; align-items: center; gap: 7px; padding: 5px 12px; border: 1px solid var(--border, #3a3935); border-radius: 999px; font-size: 14px; }
+.about-players a { color: #eee; text-decoration: none; }
+.about-players a:hover { text-decoration: underline; }
+.about-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.about-card .about-credit { margin: 14px 0 0; padding-top: 10px; border-top: 1px solid var(--border, #3a3935); font-size: 13px; color: #9a978f; }

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chess Turtles – Games</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐢</text></svg>">
+  <link rel="stylesheet" href="/static/css/style.css?v=19">
+  <link rel="stylesheet" href="/static/css/nav.css?v=2">
+</head>
+<body>
+  <main class="page">
+    <header class="page-header">
+      <h1 id="page-title">Games</h1>
+      <nav id="profiles" class="profile-tabs" aria-label="Players"></nav>
+    </header>
+
+    <section class="controls panel">
+      <div class="control-group">
+        <h3 class="control-title">Group by</h3>
+        <div id="group-by" class="radio-group" role="radiogroup" aria-label="Group by"></div>
+      </div>
+
+      <div class="control-group grow">
+        <h3 class="control-title">
+          Filter
+          <button type="button" id="reset-filters" class="link-btn" hidden>Show all</button>
+        </h3>
+        <div id="filters"></div>
+        <div id="filter-summary" class="muted"></div>
+      </div>
+      <span id="last-updated" class="muted"></span>
+    </section>
+
+    <div id="games"></div>
+  </main>
+
+  <script type="module" src="/static/js/games.js?v=13"></script>
+  <script type="module" src="/static/js/nav.js?v=8"></script>
+</body>
+</html>

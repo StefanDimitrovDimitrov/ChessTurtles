@@ -1,0 +1,45 @@
+# --- secrets / local config (never commit) ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# --- Python ---
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# --- editors / OS ---
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- local data (downloaded at runtime / database dumps) ---
+data/
+*.sqlite
+*.sqlite3
+*.db
+*.dump
+*.sql.gz
+backups/
+
+# --- engine binaries (install Stockfish separately, point STOCKFISH_PATH at it) ---
+stockfish*/
+*.exe
+
+# --- logs ---
+*.log
+logs/
+
+# --- files waiting to be deleted by hand ---
+_to_delete/
+
+# --- userscript copies that still contain the real token ---
+userscript/*.local.js

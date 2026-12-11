@@ -1,0 +1,107 @@
+/* ---------- Stats page ---------- */
+.stats-page .panel { margin-bottom: 16px; }
+.stats-page .page-header { flex-wrap: wrap; }
+#updated { margin-left: auto; font-size: 12px; }
+
+.stats-filters { display: flex; flex-direction: column; gap: 8px; }
+.sf-row { display: flex; align-items: center; gap: 12px; }
+.sf-label { width: 80px; flex-shrink: 0; color: #9a978f; font-size: 13px; }
+
+/* player chips use the player's own colour */
+.chip.player-chip.on { background: var(--pc); border-color: var(--pcb); color: #fff; }
+.chip.player-chip.off { color: var(--pcb); }
+.chips.small .chip { padding: 3px 9px; font-size: 12px; }
+
+.stats-title { margin: 0 0 10px; font-size: 15px; color: #ddd; }
+.stats-title .muted { font-weight: normal; font-size: 12px; }
+.stats-title-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+.stats-title-row .stats-title { margin: 0; }
+.small-note { font-size: 11px; margin-bottom: 8px; }
+
+.stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.stats-grid.inner { align-items: start; }
+.stats-grid > .panel { margin-bottom: 0; }
+.stats-grid + .panel, .stats-grid + .stats-grid { margin-top: 16px; }
+.chart-box { position: relative; height: 260px; }
+
+.table-scroll { overflow-x: auto; }
+.stats-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.stats-table th, .stats-table td { padding: 6px 8px; border-bottom: 1px solid #3a3935; text-align: center; white-space: nowrap; }
+.stats-table th { color: #9a978f; font-weight: 600; }
+.stats-table .row-label { text-align: left; color: #ccc; }
+.stats-table tbody tr:hover { background: rgba(255, 255, 255, 0.03); }
+
+.cat-brilliant { color: #26c2a3 !important; }
+.cat-great { color: #5b9bd5 !important; }
+.cat-inaccuracy { color: #f7c045 !important; }
+.cat-mistake { color: #e69d3c !important; }
+.cat-miss { color: #e07575 !important; }
+.cat-blunder { color: #e05a4f !important; }
+
+/* openings */
+.openings-table .family-row { cursor: pointer; }
+.openings-table .family-row.open { background: rgba(255, 255, 255, 0.04); }
+.openings-table .caret { display: inline-block; width: 12px; color: #9a978f; }
+.openings-table .sub-row td { font-size: 12px; color: #aaa; }
+.openings-table .sub-row .row-label { padding-left: 28px; }
+.openings-table .sub-row .variation { white-space: normal; }
+.openings-table .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; }
+.score-bar { display: inline-block; width: 50px; height: 6px; border-radius: 3px; background: #3a3935; vertical-align: middle; overflow: hidden; }
+.score-bar span { display: block; height: 100%; background: #81b64c; }
+
+/* game of the day */
+/* same card shape as the game rows: rounded corners, panel background,
+   a thin border plus an inner accent stripe in the player's colour */
+.gotd {
+  background: var(--panel, #2a2926);
+  border: 1px solid var(--pc, #6b5fb5);
+  border-radius: 8px;
+  padding: 14px 18px 14px 20px;
+  box-shadow: inset 4px 0 0 var(--pc, #6b5fb5);
+}
+.gotd .btn { border-radius: 6px; }
+.gotd-badge { font-weight: 700; color: #e3c53b; margin-bottom: 8px; }
+.gotd-main { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.gotd-title { font-size: 15px; margin-bottom: 2px; }
+.gotd-facts { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 6px; }
+.fact { padding: 2px 8px; border-radius: 999px; font-size: 12px; background: #3a3935; }
+.fact.brilliant { color: #26c2a3; }
+.fact.great { color: #5b9bd5; }
+.fact.acc { color: #81b64c; }
+.fact.blunder { color: #e05a4f; }
+
+@media (max-width: 760px) {
+  .stats-grid { grid-template-columns: 1fr; }
+  .sf-label { display: none; }
+  .chart-box { height: 220px; }
+  .stats-table { font-size: 12px; }
+  .stats-table th, .stats-table td { padding: 5px 6px; }
+}
+
+.has-tip { cursor: help; border-bottom: 1px dotted #77756e; }
+
+/* streaks / first mistake tables */
+.stats-table tr.sub td { font-size: 12px; }
+.stats-table tr.sub .row-label { color: #9a978f; padding-left: 20px; }
+.stats-table tr.type-first td { border-top: 1px solid #4a4944; }
+.streak-win { color: #81b64c; font-weight: 600; }
+.streak-loss { color: #e05a4f; font-weight: 600; }
+
+/* hover tips (js/tooltip.js) - shown below the element */
+.hover-tip {
+  position: absolute; z-index: 1000; max-width: 300px; pointer-events: none;
+  background: #1e1d1b; color: #ddd; border: 1px solid #4a4944; border-radius: 6px;
+  padding: 6px 10px; font-size: 12px; line-height: 1.4; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+}
+.hover-tip[hidden] { display: none; }
+
+/* lost on time */
+.time-painful-n { color: #e05a4f; font-weight: 700; }   /* lost on time although better */
+.time-lucky { color: #81b64c; font-weight: 700; }       /* won on time although worse */
+.time-painful { display: flex; flex-direction: column; gap: 4px; }
+.time-game { display: flex; align-items: center; gap: 10px; padding: 6px 8px; border-radius: 6px; text-decoration: none; color: var(--text); font-size: 13px; border: 1px solid transparent; }
+.time-game:hover { background: var(--panel-hover); border-color: var(--border); }
+.time-eval { min-width: 44px; text-align: center; font-weight: 700; color: #1f1e1b; background: #81b64c; border-radius: 999px; padding: 1px 6px; font-size: 12px; }
+.time-who { font-weight: 700; }
+.top-star { color: #f2c94c; font-size: 13px; margin-left: 2px; }
+.chip-sep { display: inline-block; width: 1px; height: 18px; background: var(--border); margin: 0 6px; vertical-align: middle; }

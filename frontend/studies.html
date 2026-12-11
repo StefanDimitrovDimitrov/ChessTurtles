@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Studies – Chess Turtles</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐢</text></svg>">
+  <link rel="stylesheet" href="/static/css/style.css?v=19">
+  <link rel="stylesheet" href="/static/css/nav.css?v=2">
+</head>
+<body>
+  <main class="page">
+    <header class="page-header">
+      <h1>📚 Studies</h1>
+    </header>
+
+    <section class="panel new-study">
+      <form id="new-study" class="new-study-form">
+        <input id="new-name" name="name" placeholder="New study name, e.g. English Opening" maxlength="120" required>
+        <select id="new-visibility" name="visibility" title="Who can see it">
+          <option value="private">🔒 Private</option>
+          <option value="friends">👥 Friends</option>
+          <option value="public">🌐 Public</option>
+        </select>
+        <select id="new-side" name="side" title="White or Black repertoire – the board opens from that side">
+          <option value="white">♔ White</option>
+          <option value="black">♚ Black</option>
+          <option value="">— No side</option>
+        </select>
+        <button type="submit" class="btn">+ New study</button>
+      </form>
+      <div id="form-error" class="form-error"></div>
+    </section>
+
+    <h2 class="section-title">My studies</h2>
+    <div id="my-studies" class="study-groups"></div>
+
+    <h2 class="section-title">Shared by friends</h2>
+    <div id="shared-studies" class="study-groups"></div>
+  </main>
+
+  <script type="module" src="/static/js/studies.js?v=2"></script>
+  <script type="module" src="/static/js/nav.js?v=8"></script>
+</body>
+</html>
